@@ -8,12 +8,12 @@ interface Props {
 const { locale = localeFromUrl(Astro.url) } = Astro.props;
 const legalBase = locale === 'en' ? '/en' : '';
 const L = locale === 'en' ? {
-  note: 'This website is an independent, non-profit tourism information guide. It is not affiliated with any government body, park administration, or official organisation.',
+  note: 'This website is an independent tourism information guide. It is not affiliated with any government body, park administration, or official organisation.',
   disclaimer: 'Information about the place has been compiled by comparing public material from the Capital Development Authority, the Islamabad Capital Territory Administration, and the Pakistan Tourism Development Corporation; it contains no commercial recommendation.',
   copyright: '© 2026 Shakarparian Islamabad Guide. Photos retain their stated licence.',
   legalAria: 'Legal links',
 } : {
-  note: 'یہ ویب سائٹ ایک آزاد، غیر منافع بخش سیاحتی معلوماتی رہنما منصوبہ ہے۔ اس کا کسی سرکاری ادارے، پارک انتظامیہ یا سرکاری تنظیم سے الحاق نہیں۔',
+  note: 'یہ ویب سائٹ ایک آزاد سیاحتی معلوماتی رہنما منصوبہ ہے۔ اس کا کسی سرکاری ادارے، پارک انتظامیہ یا سرکاری تنظیم سے الحاق نہیں۔',
   disclaimer: 'مقام سے متعلق معلومات کو کیپیٹل ڈویلپمنٹ اتھارٹی، اسلام آباد کیپیٹل ٹیریٹری انتظامیہ اور پاکستان ٹورازم ڈویلپمنٹ کارپوریشن کے عوامی مواد سے تقابل کر کے مرتب کیا گیا ہے؛ اس میں کوئی تجارتی سفارش شامل نہیں۔',
   copyright: '© 2026 شکرپڑیاں اسلام آباد رہنما۔ تصاویر اپنے درج لائسنس کے تحت ہیں۔',
   legalAria: 'قانونی روابط',
