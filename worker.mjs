@@ -1,5 +1,5 @@
 const HOST='shakarparian.com';
-const PAGES=new Set(["/", "/en/", "/cookies/", "/privacy/", "/terms/", "/getting-there/", "/opening-hours/", "/pakistan-monument/", "/things-to-do/", "/en/cookies/", "/en/privacy/", "/en/terms/", "/en/getting-there/", "/en/opening-hours/", "/en/pakistan-monument/", "/en/things-to-do/"]);
+const PAGES=new Set(["/", "/en/", "/cookies/", "/privacy/", "/terms/", "/getting-there/", "/opening-hours/", "/pakistan-monument/", "/things-to-do/", "/en/cookies/", "/en/privacy/", "/en/terms/", "/en/getting-there/", "/en/opening-hours/", "/en/pakistan-monument/", "/en/things-to-do/", "/islamabad-travel-map/", "/en/islamabad-travel-map/"]);
 export default { async fetch(request,env){
  const url=new URL(request.url);
  if(url.protocol!=='https:'||url.hostname===`www.${HOST}`){url.protocol='https:';url.hostname=HOST;url.port='';return Response.redirect(url.href,301);}

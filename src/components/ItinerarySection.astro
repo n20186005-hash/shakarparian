@@ -20,6 +20,7 @@ const spotsOf = (it: typeof ITINERARIES[number]) => (locale === 'en' ? it.spotsE
     <div class="eyebrow">{L.eyebrow}</div>
     <h2 class="section-title" id="itinerary-title">{L.title}</h2>
     <p class="section-lead">{L.lead}</p>
+    <a class="btn btn-primary" style="width:100%;min-height:48px;margin-block:1rem;scroll-margin-block:110px;text-align:center" href={locale === 'en' ? '/en/islamabad-travel-map/' : '/islamabad-travel-map/'}>{t('اسلام آباد کا نقشہ اور پانچ راستے','Explore the five routes on the Islamabad map')}</a>
     <div class="guide-grid">
       {
         ITINERARIES.map((it) => (

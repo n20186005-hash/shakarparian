@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildFaqSchema } from '../lib/schema';
+import { ATTRACTION } from '../data/site';
+const en = Astro.props.locale === 'en';
+const t = (english:string, urdu:string) => en ? english : urdu;
+const home = en ? '/en/' : '/';
+const title = t('Shakarparian travel map | 5 Islamabad day routes','شکرپڑیاں کا سفری نقشہ | اسلام آباد میں پانچ سیر کے راستے');
+const h1 = t('Five ways to explore Islamabad from Shakarparian','شکرپڑیاں سے اسلام آباد کی سیر کے پانچ راستے');
+const description = t('Pick an Islamabad route from Shakarparian. Compare museum hours, family stops, lake views and return rides on one map.','شکرپڑیاں سے اسلام آباد کی سیر کا راستہ چنیں۔ ایک نقشے پر عجائب گھروں کے اوقات، بچوں کے لیے مقامات، جھیل کے نظارے اور واپسی کے سفر کا موازنہ کریں۔');
+const places = [
+ ['Pakistan Monument','یادگار پاکستان','pakistan-monument',45,212,'Ask about plaza entry and steps at security.','چوکی پر احاطے میں داخلے اور سیڑھیوں کا پوچھیں۔'],
+ ['Pakistan Monument Museum','یادگار پاکستان میوزیم','pakistan-monument-museum',74,228,'Separate ticket. Aim for Tuesday to Sunday from 10 am and check the Friday break.','الگ ٹکٹ لیں۔ منگل سے اتوار صبح دس بجے کے بعد جائیں اور جمعے کا وقفہ معلوم کریں۔'],
+ ['Lok Virsa Heritage Museum','لوک ورثہ عجائب گھر','lok-virsa-museum',51,265,'Check the heritage gallery ticket and group arrangements with Lok Virsa.','لوک ورثہ سے گیلری کا ٹکٹ اور گروپ کے لیے انتظام معلوم کریں۔'],
+ ['Pakistan Museum of Natural History','پاکستان میوزیم آف نیچرل ہسٹری','natural-history-museum',67,302,'Check gallery admission and the Friday prayer break with the museum.','عجائب گھر سے گیلری میں داخلے اور جمعے کی نماز کے وقفے کی تصدیق کریں۔'],
+ ['Shakarparian National Park','شکرپڑیاں نیشنل پارک','',147,249,'Check gate access and fees. Use open public paths only.','دروازے پر اجازت اور فیس پوچھیں۔ صرف کھلے عوامی راستے استعمال کریں۔'],
+ ['Rose and Jasmine Garden','گلاب اور چنبیلی کا باغ','rose-jasmine-garden',123,175,'Check the garden gate for event restrictions and entry charges.','باغ کے دروازے پر تقریب کی پابندیاں اور فیس دیکھیں۔'],
+ ['Lake View Park','لیک ویو پارک','',245,128,'Confirm park admission. Stay on the public lakeside path away from the water’s edge.','داخلے کی تصدیق کریں۔ پانی کے کنارے سے دور عوامی راستے پر رہیں۔'],
+ ['Saidpur Village','سیدپور گاؤں','',66,55,'Stay in public lanes. Ask before photographing residents or entering heritage buildings.','عوامی گلیوں تک محدود رہیں۔ مقامی لوگوں کی تصویر یا تاریخی عمارت میں داخلے کے لیے اجازت لیں۔'],
+ ['Daman-e-Koh','دامنِ کوہ','shakarparian-vs-daman-e-koh',24,78,'Check hill road access and parking charges before climbing by car.','گاڑی سے اوپر جانے سے پہلے سڑک کھلی ہونے اور پارکنگ فیس کی تصدیق کریں۔']
+] as const;
+const href = (i:number) => places[i][2] ? home+places[i][2]+'/' : i===4 ? ATTRACTION.mapsShareUrl : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(places[i][0]+', Islamabad, Pakistan');
+type Route = [string,string,string,string,string,[number,string,string,string][]];
+const routes: Route[] = [
+ ['#a53d20','M45 212L74 228Q94 248 51 265',t('History & craft','تاریخ اور دستکاری'),'4–5',
+ t('For history readers, compare the petal reliefs with the museum timeline and then look for everyday objects. Check both museums before booking a group visit. If one is shut, spend longer in the other.','تاریخ کے شوقین پہلے پنکھڑیوں پر نقش دیکھیں، پھر میوزیم میں واقعات کی ترتیب اور آخر میں روزمرہ کی اشیا دیکھیں۔ گروپ کی بکنگ سے پہلے دونوں سے رابطہ کریں۔ ایک بند ہو تو دوسرے کو زیادہ وقت دیں۔'),
+ [[0,'30–40','',t('Morning light on the carved panels.','صبح کی روشنی میں نقش دیکھیں۔')],[1,'45–60',t('Walk within the complex 5–15 min if permitted','اجازت ہو تو احاطے میں پیدل ۵ تا ۱۵ منٹ'),t('Late morning for the history displays.','دوپہر سے پہلے تاریخی نمائش دیکھیں۔')],[2,'60–75','10–20',t('After lunch, compare embroidered textiles.','کھانے کے بعد کڑھائی کے نمونے دیکھیں۔')]]],
+ ['#146340','M67 302Q126 307 147 249Q128 215 123 175',t('Plants & wildlife','پودے اور جنگلی حیات'),'4–5',
+ t('For curious walkers on a mild weekday. Start with the habitats indoors and compare leaves and bird calls outside. Confirm public gallery hours before hiring a car. Skip the garden in a storm.','ہلکے موسم میں ہفتے کے عام دن پر قدرت کے شوقین اندر جانوروں کے مسکن دیکھیں۔ باہر پتوں اور پرندوں کی آوازوں پر غور کریں۔ گاڑی لینے سے پہلے گیلری کا وقت پوچھیں۔ طوفان میں باغ چھوڑ دیں۔'),
+ [[3,'50–70','',t('Morning for the habitat exhibits.','صبح مسکن کے ماڈل دیکھیں۔')],[4,'35–50','10–25',t('Before lunch, listen quietly from the path.','کھانے سے پہلے راستے پر رک کر آوازیں سنیں۔')],[5,'30–45','15–30',t('In the afternoon look for pollinators without picking flowers.','سہ پہر کو پھول توڑے بغیر تتلیاں دیکھیں۔')]]],
+ ['#195893','M45 212Q96 208 147 249Q218 236 245 128',t('Skyline & Rawal Lake','شہر اور راول جھیل'),'5–6',
+ t('For photographers, move east from stone petals to open sky and the lake. Islamabad is inland. Book a return pickup at the park gate before leaving town. No boat trip is needed.','تصویروں کے لیے پتھر کی پنکھڑیوں سے مشرق کی جانب کھلے آسمان اور جھیل تک جائیں۔ اسلام آباد سمندر سے دور ہے۔ شہر سے روانگی سے پہلے واپسی کی گاڑی پارک کے دروازے پر طے کریں۔ کشتی ضروری نہیں۔'),
+ [[0,'30–45','',t('Late morning for close details.','دوپہر سے پہلے نقش کی باریکیاں دیکھیں۔')],[4,'30–45','10–25',t('After an early lunch, check visibility from open ground.','جلد کھانا کھا کر کھلی جگہ سے دور کا منظر دیکھیں۔')],[6,'60–90','30–55',t('Afternoon reflections from land. Leave before dark.','سہ پہر کو خشکی سے عکس دیکھیں۔ اندھیرے سے پہلے نکلیں۔')]]],
+ ['#713c8c','M51 265Q35 296 67 302Q98 260 147 249',t('With children','بچوں کے ساتھ'),'4–5',
+ t('For short attention spans, give each child one thing to find in each museum. Ask about step-free entry and toilets in advance. Arrange short rides between gates. Drop the park if naps are due.','بچوں کو دونوں عجائب گھروں میں ایک ایک چیز ڈھونڈنے کو دیں۔ بغیر سیڑھیوں کے داخلے اور بیت الخلا کا پہلے پوچھیں۔ دروازوں کے درمیان گاڑی طے کریں۔ نیند کا وقت ہو تو پارک چھوڑ دیں۔'),
+ [[2,'35–50','',t('Midmorning for a colour hunt in the crafts.','صبح دستکاری میں رنگ تلاش کریں۔')],[3,'35–50','5–15',t('Before lunch, pick one animal display.','کھانے سے پہلے کسی ایک جانور کی نمائش دیکھیں۔')],[4,'20–35','10–25',t('After lunch take a shaded break if cool enough.','کھانے کے بعد موسم مناسب ہو تو سائے میں آرام کریں۔')]]],
+ ['#815709','M51 265C-25 168 104 121 66 55Q34 46 24 78',t('Village & foothills','گاؤں اور پہاڑ کا دامن'),'6–7',
+ t('For a slower day, connect rural crafts with a living village north of the city. Agree on waiting time and the daylight descent with a driver. Return via the city roads between village and viewpoint. Never take a hillside shortcut.','سکون سے دیہی دستکاری دیکھ کر شہر کے شمال میں آباد گاؤں جائیں۔ ڈرائیور سے انتظار اور دن کی روشنی میں اترنے کا وقت طے کریں۔ گاؤں سے دامنِ کوہ کے لیے شہر کی سڑک پر واپس آئیں۔ پہاڑی پگڈنڈی سے راستہ مختصر نہ کریں۔'),
+ [[2,'45–60','',t('Morning for village life displays.','صبح دیہی زندگی کی جھلکیاں دیکھیں۔')],[7,'60–90','30–55',t('Walk the lanes at lunch and allow time to eat.','دوپہر کو گلیوں کی سیر اور کھانے کا وقت رکھیں۔')],[8,'30–45','25–50',t('Early afternoon only in clear conditions. Allow 45–75 minutes back to Shakarparian.','دوپہر ڈھلتے ہی صرف صاف موسم میں جائیں۔ شکرپڑیاں واپسی کے لیے ۴۵ تا ۷۵ منٹ رکھیں۔')]]]
+];
+const faq:[string,string][] = [
+ [t('Only two hours?','صرف دو گھنٹے ہیں؟'),t('Use stops 1 and 2 if both are open. Check the museum queue first and save Lok Virsa for another day.','دونوں کھلے ہوں تو مقام ۱ اور ۲ دیکھیں۔ پہلے میوزیم کی قطار دیکھ لیں اور لوک ورثہ کسی اور دن جائیں۔')],
+ [t('Can I use a bus for all five routes?','کیا پانچوں راستوں پر بس ملتی ہے؟'),t('Check the current ST-02 stops for the Shakarparian approach. Plan separate rides to the lake and hills. Do not cross fast roads on foot to reach a pin.','شکرپڑیاں آنے کے لیے ایس ٹی ۰۲ کے موجودہ اسٹاپ دیکھیں۔ جھیل اور پہاڑ کے لیے الگ گاڑی لیں۔ نقشے کے نشان تک جانے کے لیے تیز رفتار ٹریفک والی سڑک پیدل عبور نہ کریں۔')],
+ [t('Is Monday good for the history route?','کیا پیر کو تاریخی مقامات دیکھیں؟'),t('The Monument Museum lists Tuesday through Sunday. Check Lok Virsa separately or choose a clear day for the lake.','یادگار میوزیم کے درج دن منگل سے اتوار ہیں۔ لوک ورثہ سے الگ تصدیق کریں یا صاف دن جھیل پر جائیں۔')],
+ [t('What if the hill road closes?','پہاڑی سڑک بند ہو تو کیا کریں؟'),t('End at Saidpur if accessible. In heavy rain or fog stay in town and choose one open gallery.','رسائی ہو تو سیدپور میں سیر ختم کریں۔ تیز بارش یا دھند میں شہر میں رہیں اور ایک کھلی گیلری چنیں۔')]
+];
+---
+<BaseLayout title={title} description={description} ogTitle={h1}>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(buildFaqSchema(faq))}></script>
+<article class="atlas container section-sm">
+<a href={home}>⌂ {t('Shakarparian guide','شکرپڑیاں کی رہنمائی')}</a>
+<h1>{h1}</h1>
+<p>{t('Pick one line per day. Stay near the monument for history or take short rides for plants and family stops. Head east for water or north for village lanes. The numbers match the stops below, so you can agree on pickup points before you leave.','ایک دن کے لیے ایک راستہ چنیں۔ تاریخ کے لیے یادگار کے قریب رہیں، پودے یا بچوں کے مقامات دیکھنے کے لیے مختصر سفر کریں۔ پانی کے لیے مشرق اور گاؤں کے لیے شمال جائیں۔ نقشے کے نمبر نیچے مقامات سے ملتے ہیں، اس لیے پہلے ہی سواری کی جگہ طے کر لیں۔')}</p>
+<figure>
+<svg viewBox="0 0 280 330" width="280" height="330" role="img" aria-label={t('North up. Foothills above the museum cluster and Rawal Lake to its east.','شمال اوپر ہے۔ عجائب گھروں کے شمال میں پہاڑ اور مشرق میں راول جھیل ہے۔')} dir="ltr">
+<rect width="280" height="330" rx="18" fill="#f4ecd5"/>
+<path fill="#cadbc2" d="M0 84V0H280V61Q240 30 196 65T110 66T0 84M0 192Q80 155 108 230T178 330H0Z"/>
+<path stroke="#759773" fill="none" d="M5 44l19-26 12 17 9-14 14 15M83 52l26-31 16 21 7-11 20 24M149 29l12-12 18 21"/>
+<path fill="#94cfdb" d="M258 145q-12 16-9 32l-19-9 4 16-33-7 13 21-18 9q28 14 42-6l25 16-6-27q19-25 1-45"/>
+<path fill="#123d33" d="M253 15l-8 25 8-5 8 5Z"/>
+<text x="253" y="57" text-anchor="middle">{t('N','شمال')}</text>
+<text x="156" y="105" text-anchor="middle">{t('Islamabad','اسلام آباد')}</text>
+<text x="218" y="256" text-anchor="middle">{t('Rawal Lake','راول جھیل')}</text>
+{routes.map(([color,d])=><path d={d} fill="none" stroke={color} stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>)}
+{places.map((p,i)=><g><circle cx={p[3]} cy={p[4]} r="12" fill="#fffdf8" stroke="#123d33" stroke-width="2"/><text x={p[3]} y={p[4]+5} text-anchor="middle">{i+1}</text></g>)}
+</svg>
+<figcaption>
+<p>{t('Schematic only • Museum area enlarged','خاکہ • عجائب گھروں کا حصہ بڑا دکھایا گیا ہے')}</p>
+{routes.map(([color,,name,hours,,stops],i)=><a href={'#route-'+i} style={{'--route':color}}><strong>{name}</strong><bdi dir="ltr">{stops.map(x=>x[0]+1).join(' → ')}</bdi></a>)}
+</figcaption>
+</figure>
+<p>{t('Allow for a car or taxi unless a walk is specified. Transfer minutes are planning buffers between gates including pickup, not live travel times. Totals include breaks and a return to Shakarparian. Keep 30–60 minutes for the return from the lake and extra time on holidays. Confirm the day’s opening and separate tickets first.','جہاں پیدل چلنے کا ذکر نہیں وہاں گاڑی یا ٹیکسی لیں۔ دروازوں کے درمیان وقت میں سواری کا انتظار شامل ہے۔ یہ اندازے ہیں۔ کل وقت میں وقفے اور شکرپڑیاں واپسی شامل ہیں۔ جھیل سے واپسی کے لیے ۳۰ تا ۶۰ منٹ اور تعطیلات میں مزید وقت رکھیں۔ پہلے ہر مقام کے اوقات اور الگ ٹکٹ معلوم کریں۔')}</p>
+{routes.map(([color,,name,hours,intro,stops],i)=><section id={'route-'+i} style={{'--route':color}}>
+<h2>{name} · <bdi dir="ltr">{hours}</bdi> {t('hours','گھنٹے')}</h2>
+<p>{intro}</p>
+<ol>{stops.map(([n,stay,ride,tip])=><li>
+<a href={href(n)}><bdi>{n+1}</bdi> · {places[n][en?0:1]}{[4,6,7].includes(n)?t(' ↗ Map',' ↗ نقشہ'):''}</a>
+<p>{!ride?t('Start here','یہاں سے شروع کریں'):/^\d/.test(ride)?<>{t('Car','گاڑی')} <bdi dir="ltr">{ride}</bdi> {t('min','منٹ')}</>:ride} · {t('Visit','قیام')} <bdi dir="ltr">{stay}</bdi> {t('min','منٹ')}</p>
+<p>{tip} {places[n][en?5:6]}</p></li>)}</ol>
+</section>)}
+<h2>{t('Before you leave','روانگی سے پہلے')}</h2>
+<p>{t('Try a weekday morning in spring or autumn. During monsoon rain, heat alerts or low visibility, skip exposed paths. Go with company in daylight, carry water, respect barriers and never feed wildlife. Dress modestly. Ask about service charges before tipping.','بہار یا خزاں میں عام دن کی صبح جائیں۔ مون سون کی بارش، شدید گرمی کی تنبیہ یا دھند میں کھلے راستے چھوڑ دیں۔ دن میں ساتھی کے ساتھ جائیں، پانی رکھیں، رکاوٹیں پار نہ کریں اور جانوروں کو خوراک نہ دیں۔ باوقار لباس پہنیں۔ بخشش سے پہلے سروس چارج پوچھیں۔')}</p>
+<p>{t('Check passport and visa requirements for your nationality. Save insurance details, ID copies, gates and your driver’s number offline. Bring a charged phone, a compatible plug adapter and small rupee notes for parking. Ask before relying on cards.','اپنی شہریت کے مطابق پاسپورٹ اور ویزا کی شرائط دیکھیں۔ بیمہ، شناختی دستاویز کی نقل، دروازوں کی جگہ اور ڈرائیور کا نمبر آف لائن رکھیں۔ فون چارج کریں، مناسب پلگ اڈاپٹر اور پارکنگ کے لیے چھوٹے نوٹ لائیں۔ کارڈ کی قبولیت پوچھ لیں۔')}</p>
+<nav aria-label={t('Visit checks','سفری معلومات')}>
+{[['https://lokvirsa.org.pk/museums/pakistan-monument-museum/','Monument Museum hours','یادگار میوزیم کے اوقات'],['https://lokvirsa.org.pk/','Lok Virsa','لوک ورثہ'],['https://pmnh.gov.pk/','Natural history galleries','قدرتی تاریخ کی گیلریاں'],['https://www.cda.gov.pk/destination','CDA destinations','سی ڈی اے کے سیاحتی مقامات'],['https://www.cda.gov.pk/adventure','Hill safety','پہاڑی سفر کی احتیاط'],['https://islamabadpolice.gov.pk/contact','Police emergency 15','پولیس ایمرجنسی ۱۵'],[home+'st02-bus/','ST-02 bus','ایس ٹی ۰۲ بس'],[home+'weather-monsoon/','Monsoon planning','مون سون میں سیر']].map(a=><a href={a[0]}>{a[en?1:2]}</a>)}
+</nav>
+<h2>{t('Common questions','عام سوالات')}</h2>
+{faq.map(([q,a])=><div><h3>{q}</h3><p>{a}</p></div>)}
+</article>
+</BaseLayout>
+<style>
+.atlas{max-width:900px;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:800;line-height:1.55;color:var(--pine);margin-block:1rem .6rem}
+h1{font-size:clamp(1.7rem,4vw,3rem)}h2{font-size:1.5rem}h3{font-size:1.2rem}
+figure{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-block:2rem;align-items:center}
+svg{width:100%;height:auto;font:700 15px Arial,sans-serif;fill:var(--pine)}
+a{display:inline-block;min-height:48px;padding-block:.45rem;text-decoration:underline;text-underline-offset:.23em;color:var(--pine-2);font-weight:bold;scroll-margin-block:110px}
+a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+figcaption a,section{background:white;border-inline-start:6px solid var(--route);border-radius:12px;padding:.8rem;margin-block:.75rem;scroll-margin-top:110px}
+figcaption a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;text-decoration:none;align-items:center}
+figcaption a:hover{background:var(--sand)}
+li{border-top:1px solid var(--line);padding-block:1rem}
+ol,nav{margin-top:1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.3rem}
+@media(max-width:700px){figure{grid-template-columns:100%}a{width:100%}}
+</style>
+
