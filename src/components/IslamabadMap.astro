@@ -69,6 +69,14 @@ const faq:[string,string][] = [
 {routes.map(([color,,name,hours,,stops],i)=><a href={'#route-'+i} style={{'--route':color}}><strong>{name}</strong><bdi dir="ltr">{stops.map(x=>x[0]+1).join(' → ')}</bdi></a>)}
 </figcaption>
 </figure>
+<aside class="city-tour" aria-labelledby="city-tour-title">
+  <h2 id="city-tour-title">{t('Optional paid tour • Islamabad by private car','اختیاری بامعاوضہ سیر • نجی گاڑی میں اسلام آباد')}</h2>
+  <p>{t('Want to combine the monument, lake and hills without arranging separate rides? Viator lists a private tour of about eight hours with an English-speaking guide, hotel pickup and drop-off, and lunch.','یادگار، جھیل اور پہاڑوں کے لیے الگ الگ سواری نہیں ڈھونڈنا چاہتے؟ وایاٹور پر تقریباً آٹھ گھنٹے کی نجی سیر میں انگریزی بولنے والا گائیڈ، ہوٹل سے آمد و واپسی اور دوپہر کا کھانا شامل ہیں۔')}</p>
+  <p>{t('The itinerary allows about 30 minutes each at Pakistan Monument, Lok Virsa, Daman-e-Koh and Faisal Mosque, an hour at Rawal Lake and two hours in Saidpur. Choose the self-guided history route below if you want more time at Lok Virsa.','مجوزہ پروگرام میں یادگار پاکستان، لوک ورثہ، دامنِ کوہ اور فیصل مسجد کے لیے تقریباً آدھا آدھا گھنٹہ، راول جھیل کے لیے ایک گھنٹہ اور سیدپور کے لیے دو گھنٹے ہیں۔ لوک ورثہ میں زیادہ وقت گزارنا ہو تو نیچے دیا گیا تاریخی راستہ خود طے کریں۔')}</p>
+  <p>{t('Viator lists admission at the monument, Lok Virsa, Rawal Lake and Saidpur as included. Confirm any Monument Museum or Shakarparian park entry separately. Boat rides and the bird park cost extra. The tour is not wheelchair accessible. Check dates, opening times and pickup details before booking.','وایاٹور کے مطابق یادگار، لوک ورثہ، راول جھیل اور سیدپور کا داخلہ شامل ہے۔ یادگار میوزیم یا شکرپڑیاں پارک میں داخلے کی الگ تصدیق کریں۔ کشتی کی سیر اور پرندوں کے پارک کا خرچ الگ ہے۔ یہ سیر وہیل چیئر کے لیے موزوں نہیں۔ بکنگ سے پہلے تاریخ، اوقات اور ہوٹل سے روانگی کی تفصیل دیکھیں۔')}</p>
+  <p id="city-tour-disclosure"><strong>{t('We may earn a commission if you book through this link.','اس لنک سے بکنگ پر ہمیں کمیشن مل سکتا ہے۔')}</strong> {t('You can follow all five routes independently without booking a tour.','پانچوں راستوں پر آپ ٹور بک کیے بغیر خود جا سکتے ہیں۔')}</p>
+  <a class="tour-link" aria-describedby="city-tour-disclosure" rel="sponsored nofollow" href={'https://www.viator.com/tours/Islamabad/Full-Day-Islamabad-City-Tour-With-Faisal-Mosque-and-National-Monument/d50280-264450P7?pid=P00339361&mcid=42383&medium=link&campaign=shakarparian-com'}>{t('Check tour prices on Viator','وایاٹور پر سیر کی قیمت دیکھیں')}</a>
+</aside>
 <p>{t('Allow for a car or taxi unless a walk is specified. Transfer minutes are planning buffers between gates including pickup, not live travel times. Totals include breaks and a return to Shakarparian. Keep 30–60 minutes for the return from the lake and extra time on holidays. Confirm the day’s opening and separate tickets first.','جہاں پیدل چلنے کا ذکر نہیں وہاں گاڑی یا ٹیکسی لیں۔ دروازوں کے درمیان وقت میں سواری کا انتظار شامل ہے۔ یہ اندازے ہیں۔ کل وقت میں وقفے اور شکرپڑیاں واپسی شامل ہیں۔ جھیل سے واپسی کے لیے ۳۰ تا ۶۰ منٹ اور تعطیلات میں مزید وقت رکھیں۔ پہلے ہر مقام کے اوقات اور الگ ٹکٹ معلوم کریں۔')}</p>
 {routes.map(([color,,name,hours,intro,stops],i)=><section id={'route-'+i} style={{'--route':color}}>
 <h2>{name} · <bdi dir="ltr">{hours}</bdi> {t('hours','گھنٹے')}</h2>
@@ -102,5 +110,12 @@ figcaption a:hover{background:var(--sand)}
 li{border-top:1px solid var(--line);padding-block:1rem}
 ol,nav{margin-top:1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.3rem}
 @media(max-width:700px){figure{grid-template-columns:100%}a{width:100%}}
+.city-tour{margin-block:1.5rem;padding:clamp(1rem,3vw,1.5rem);background:#fff;border:1px solid var(--line);border-radius:14px}
+.city-tour h2{margin-top:0}
+.city-tour p+p{margin-top:.75rem}
+.city-tour .tour-link{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;width:min(100%,340px);background:#123d33;color:#fff;padding:.75rem 1rem;margin-top:.75rem;font-size:18px;font-weight:800;line-height:1.65;border-radius:12px;scroll-margin-block:120px}
+.city-tour .tour-link:hover{background:#0f5a47}
+.city-tour .tour-link:focus-visible{outline:4px solid #a64b2a;outline-offset:4px}
+@media(max-width:700px){.city-tour .tour-link{width:100%}}
 </style>
 
